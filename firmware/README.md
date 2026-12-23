@@ -1,5 +1,5 @@
 # firmware
 
-上流（[openarm_ker_firmware](https://github.com/enactic/openarm_ker_firmware)）から変えたファームウェアを置く。ライセンスは Apache 2.0（[LICENSE](../LICENSE)）。
+まとめ役（RP2350）のファームウェアを置く。上流の M5 のファームウェア（[openarm_ker_firmware](https://github.com/enactic/openarm_ker_firmware)）を移植したものなので、ライセンスは Apache 2.0（[LICENSE](../LICENSE)）。
 
-変えたファイルには、変えた所と理由を書く。
+エンコーダのファームウェアは上流のまま使うので、ここには置かない。上流から移したファイルには、出典と変えた所を書く。
