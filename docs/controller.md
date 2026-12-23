@@ -32,7 +32,7 @@ RP2040 は、電圧が下がったときに確実にリセットする回路が�
 
 ## 変えるもの
 
-- **USB の ID**：上流の 303a:4002 は Espressif の VID なので、RP2350 では使わない。オープンなプロジェクト向けの [pid.codes](https://pid.codes/)（VID 0x1209）で PID を取る。PC 側は ID を指定できるようにする（上流の `KERStream` は `vid`・`pid` を引数で受け取れる）
+- **USB の ID**：上流の 303a:4002 は Espressif の VID なので、RP2350 では使わない。オープンなプロジェクト向けの [pid.codes](https://pid.codes/)（VID 0x1209）で PID を取る。PC 側は ID を指定できるようにする（上流の `KERStream` は `vid`・`pid` を引数で受け取れる。dora-openarm-ker と DEGO の `dego_ker.py` は引数なしで呼んでいるので、数行の変更が要る。DEGO の udev のルール `83-dego-ker.rules` にも新しい VID を足す）
 - **画面**：なくす。LED で状態を見せる
   - 電源
   - 送っている（STREAM）

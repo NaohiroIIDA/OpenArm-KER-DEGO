@@ -23,7 +23,7 @@ OpenArm KER（Kinematic Equivalent Replica）は、OpenArm の両腕を遠隔操
 
 1. **公開設計を土台にする**：Enactic が公開している機構（STEP・BOM・治具）、関節ごとのエンコーダ基板とその数珠つなぎ（RS-485）、ケーブルを使う。一から設計し直さない
 2. **まとめ役を RP2350 の基板に替える**：上流の M5Stack CoreS3（タッチ画面つき）をやめ、[XIAO RP2350](https://wiki.seeedstudio.com/xiao_rp2350_arduino/) を載せた自作の基板にする。画面はなくし、LED で状態を見せる。零点合わせと状態の表示は PC の道具で行う（[まとめ役の基板の設計の考え](docs/controller.md)）
-3. **通信の中身は KER と同じにする**：命令と送るデータの形を変えない。USB の ID だけは、Espressif の VID を使えないので新しくする。PC 側のソフト（[openarm_ker](https://github.com/enactic/openarm_ker)、[dora-openarm-ker](https://github.com/enactic/dora-openarm-ker)、DEGO のソフト）は、ID を指定するだけで使える
+3. **通信の中身は KER と同じにする**：命令と送るデータの形を変えない。USB の ID だけは、Espressif の VID を使えないので新しくする。PC 側のソフト（[openarm_ker](https://github.com/enactic/openarm_ker)、[dora-openarm-ker](https://github.com/enactic/dora-openarm-ker)、DEGO のソフト）は、新しい ID を指定する小さな変更だけで使える
 4. **不安定な所を、分かった順に直す**：直した内容と理由は記録し、上流（Enactic）にも伝えられる形にする
 5. **作り方を残す**：2台目からは、この資料を見れば誰でも作れるようにする
 
