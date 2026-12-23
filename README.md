@@ -1,0 +1,54 @@
+# OpenArm-KER-DEGO
+
+**OpenArm KER を自作するプロジェクト（非公式）**
+
+> An unofficial project to build more units of [OpenArm KER](https://github.com/enactic/openarm_ker) (the leader arm for OpenArm) from Enactic's open designs, and to make it more robust for mobile-manipulator demos such as OpenArm-DEGO. It keeps the KER USB protocol, so the existing software works unchanged. Not affiliated with or endorsed by Enactic, Inc.
+
+OpenArm KER（Kinematic Equivalent Replica）は、OpenArm の両腕を遠隔操作するためのリーダー（操作する人が体に着けて動かす腕の模型）です。Enactic, Inc. が設計を公開しています。
+
+このプロジェクトでは、その公開設計を土台にして KER を自作し、台数を増やします。あわせて、移動ロボット OpenArm-DEGO のデモで分かった不安定な所を直します。
+
+**Enactic の公式のプロジェクトではありません**。KER の正式な情報は、[Enactic の資料](https://docs.openarm.dev/hardware/openarm-ker/general)を見てください。
+
+## なぜ作るか
+
+- **数が少ない**：KER が足りず、デモや練習を同時に行えない
+- **安定しない**：デモ中に KER が何度も止まり、腕が付いてこなくなった（[背景](docs/background.md)）
+  - 画面の STOP（タッチ式）に、カバーの上から体が触れると止まる
+  - 関節の角度が飛んだと判断すると、自分で止まる（JUMP STOP）
+  - USB が切れて、中のマイコンが再起動することがある（原因はまだ分からない）
+  - USB ケーブルとの相性があり、使えるケーブルが限られる
+
+## 方針
+
+1. **公開設計を土台にする**：Enactic が公開している機構（STEP・BOM・治具）、基板とケーブル、ファームウェアを使う。一から設計し直さない
+2. **通信は KER と同じにする**：USB の ID（303a:4002）、命令、送るデータの形を変えない。PC 側のソフト（[openarm_ker](https://github.com/enactic/openarm_ker)、[dora-openarm-ker](https://github.com/enactic/dora-openarm-ker)）と、DEGO のソフトがそのまま使える
+3. **不安定な所を、分かった順に直す**：直した内容と理由は記録し、上流（Enactic）にも伝えられる形にする
+4. **作り方を残す**：2台目からは、この資料を見れば誰でも作れるようにする
+
+## 進め方
+
+| 段階 | すること |
+| --- | --- |
+| 1. 資料を集める | 上流の STEP・BOM・基板・ケーブル・ファームウェアを集め、部品代と作る手間を出す（[上流の構成](docs/upstream.md)） |
+| 2. 1台目を作る | 上流の設計のまま作る。今の KER と同じに動くかを、PC 側のソフトで確かめる |
+| 3. 安定させる | STOP の誤タッチ、JUMP STOP、USB の切断・再起動、ケーブルの相性を、一つずつ直す（[課題](https://github.com/NaohiroIIDA/OpenArm-KER-DEGO/issues)） |
+| 4. 台数を増やす | 作り方の手順と治具をまとめ、2台目以降を作る |
+
+作業は GitHub の Issue で管理します。
+
+## フォルダ
+
+| フォルダ | 中身 |
+| --- | --- |
+| [docs/](docs/) | 背景、上流の構成、作り方、試験の記録 |
+| [hardware/](hardware/) | 機構・基板・ケーブルのうち、上流から変えたもの（上流のままの物は置かず、出典を書く） |
+| [firmware/](firmware/) | ファームウェアのうち、上流から変えたもの |
+| [tools/](tools/) | 試験や調整に使う PC 側の道具 |
+
+## ライセンス
+
+- ハードウェア（[hardware/](hardware/) の設計データ）：[CERN Open Hardware Licence Version 2 - Strongly Reciprocal](LICENSE-HARDWARE)。上流の [openarm_hardware](https://github.com/enactic/openarm_hardware) と同じ
+- ソフトウェアとファームウェア（それ以外）：[Apache License 2.0](LICENSE)。上流の [openarm_ker_firmware](https://github.com/enactic/openarm_ker_firmware)、[openarm_ker](https://github.com/enactic/openarm_ker) と同じ
+
+上流の設計とソフトの著作権は Enactic, Inc. にあります。詳しくは [NOTICE](NOTICE) を見てください。

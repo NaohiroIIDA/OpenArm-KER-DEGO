@@ -1,0 +1,25 @@
+OpenArm-KER-DEGO
+
+This is an unofficial project. It is not affiliated with or endorsed by
+Enactic, Inc. "OpenArm" and "KER" refer to the upstream projects by Enactic, Inc.
+
+This project is based on the following open designs and software by Enactic, Inc.:
+
+- OpenArm KER hardware (mechanical design, BOM, jigs, PCBs and cables)
+  https://github.com/enactic/openarm_hardware
+  Copyright 2025 Enactic, Inc.
+  Licensed under the CERN Open Hardware Licence Version 2 - Strongly Reciprocal
+
+- OpenArm KER firmware (M5 and encoder)
+  https://github.com/enactic/openarm_ker_firmware
+  Copyright 2026 Enactic, Inc.
+  Licensed under the Apache License, Version 2.0
+
+- OpenArm KER host software
+  https://github.com/enactic/openarm_ker
+  https://github.com/enactic/dora-openarm-ker
+  Copyright 2026 Enactic, Inc.
+  Licensed under the Apache License, Version 2.0
+
+Files changed from the upstream designs or software are marked as such,
+with a note of what was changed.
