@@ -10,6 +10,8 @@
 | --- | --- |
 | [ker_controller_schematic.pdf](ker_controller_schematic.pdf) | 回路図（PDF） |
 | [schematic.md](schematic.md) | 部品と接続の一覧 |
-| [easyeda/OpenArm-KER-DEGO/](easyeda/OpenArm-KER-DEGO/) | EasyEDA Pro のプロジェクトの写し（`.eprj3`）。基板（PCB）はまだ空 |
+| [easyeda/OpenArm-KER-DEGO/](easyeda/OpenArm-KER-DEGO/) | EasyEDA Pro のプロジェクトの写し（`.eprj3`）。回路図と基板（PCB） |
+| [pcb.md](pcb.md) | 基板の配置と配線（たたき台）、決まっていないこと |
+| [ker_controller_pcb.png](ker_controller_pcb.png) | 基板の画像 |
 
-回路図を直したら、PDF・一覧・プロジェクトの写しをそろえて更新する。
+回路図を直したら、PDF・一覧・プロジェクトの写しをそろえて更新する。基板を直したら、`pcb.md`・画像・プロジェクトの写しをそろえて更新する。
